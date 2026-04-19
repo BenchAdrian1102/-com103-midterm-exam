@@ -42,6 +42,23 @@ def main():
                 "tag": tag
             })
             total_spent += amount
+        
+        # Rule 6: Compute remaining balance and status
+    remaining = weekly_budget - total_spent
+    status = "Budget OK! Keep it up." if remaining >= 0 else "Overspent! Reduce spending."
 
+    # Rule 7: Print formatted expense log
+    print(f"\n{student_name.upper()} -- WEEKLY EXPENSE LOG")
+    print("-" * 50)
+    print(f"Weekly Budget : P{weekly_budget:.2f}")
+    
+    for idx, exp in enumerate(logged_expenses, 1):
+        # Format amounts with 2 decimal places using f-strings
+        print(f"[{idx}] {exp['category']}\n    {exp['desc']:<25} P{exp['amt']:<8.2f} {exp['tag']}")
+
+    print("-" * 50)
+    print(f"Total Spent   : P{total_spent:.2f}")
+    print(f"Remaining     : P{remaining:.2f}")
+    print(f"Status        : {status}")
 if __name__ == "__main__":
     main()
