@@ -16,5 +16,32 @@ def main():
         print(f"{i}. {cat}")
     print("-" * 30)
 
+    # 3. Accept 4 expense entries
+    logged_expenses = []
+    total_spent = 0.0
+    threshold = weekly_budget * 0.25 
+
+    for i in range(1, 5):
+        print(f"\n--- EXPENSE {i} ---")
+        choice = int(input("Category (0 to skip): "))
+        
+        if choice == 0:
+            continue
+            
+        if 1 <= choice <= 5:
+            description = input("Description: ")
+            amount = float(input("Amount: "))
+            
+            # 5. High Expense Alert tag
+            tag = "! High Expense Alert!" if amount > threshold else ""
+            
+            logged_expenses.append({
+                "category": categories[choice-1],
+                "desc": description,
+                "amt": amount,
+                "tag": tag
+            })
+            total_spent += amount
+
 if __name__ == "__main__":
     main()
